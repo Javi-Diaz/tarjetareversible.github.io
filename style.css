@@ -1,0 +1,87 @@
+/* GENERAL */
+*{
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	font-family: "montserrat" sans-serif;
+	text-decoration: none;
+}
+
+body{
+	background: #333;
+}
+
+/* CARTA */
+.middle{
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%,-50%);
+}
+
+.card{
+	width: 340px;
+	height: 480px;
+	cursor: pointer;
+}
+
+.front, .back{
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	position: absolute;
+	backface-visibility: hidden;
+	transition: transform .6s linear;
+}
+
+/* FRONT */
+.front img{
+	height: 100%;
+	object-fit: cover;
+}
+
+.front{
+	transform: perspective(600px) rotateY(0deg);
+}
+
+/* BACK */
+.back{
+	background: #f1f1f1;
+	transform: perspective(600px) rotateY(180deg);
+}
+
+.back-content{
+	color: #2c3e50;
+	text-align: center;
+	width: 100%;
+}
+
+.iconos{
+	margin: 20px 0;
+}
+
+.iconos a{
+	display: inline-flex;
+	justify-content: center;
+	align-items: center;
+	color: #2c3e50;
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	font-size: 18px;
+	transition: .4s;
+}
+
+.iconos a:hover{
+	background: #2c3e50;
+	color: #fff;
+}
+
+/* ROTACION */
+.card:hover > .front{
+	transform: perspective(600px) rotateY(-180deg);
+}
+
+.card:hover > .back{
+	transform: perspective(600px) rotateY(0deg);
+}
